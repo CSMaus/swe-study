@@ -4,18 +4,12 @@ on:
   pull_request:
     branches: [main, develop, master]
 
-env:
-  PYTHON_VERSION: "3.13"
-
 jobs:
   pytest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - uses: actions/setup-python@v6
-        with:
-          python-version: ${{ env.PYTHON_VERSION }}
-      - name: install
-        run: pip install pytest
-      - name: run tests
-        run: pytest ML/backend || [ $? -eq 5 ]
+      - name: build image
+        run: docker compose -f ML/backend/docker-compose.yaml build
+      - name: run tests in docker
+        run: docker compose -f ML/backend/docker-compose.yaml run backend pytest

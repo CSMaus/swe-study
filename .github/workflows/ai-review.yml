@@ -1,0 +1,21 @@
+name: ai-review
+
+on:
+  pull_request:
+    branches: [main, develop, master]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: claude review
+        if: ${{ vars.AI_REVIEWER != 'gemini' }}
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: ${{ vars.REVIEW_PROMPT || 'Review this pull request for correctness, bugs, and code quality; leave concise, actionable comments.' }}

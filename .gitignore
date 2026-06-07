@@ -1,0 +1,26 @@
+# os
+.DS_Store
+
+# editors
+.idea/
+.vscode/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-credentials.json
+service-account*.json
+*.p12
+id_rsa*
+
+# local-only instruction files (kept out of the shared repo)
+rules.md

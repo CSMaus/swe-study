@@ -16,7 +16,7 @@ class Question(BaseModel):
     @field_validator("options")
     @classmethod
     def valid_options(cls, v: list[str]) -> list[str]:
-        if not settings.options_min <= len(v) <= settings.options_max:
+        if not settings.generation.options_min <= len(v) <= settings.generation.options_max:
             raise ValueError("unexpected option count")
         return v
 

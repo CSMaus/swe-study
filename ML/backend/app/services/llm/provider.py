@@ -20,7 +20,7 @@ def _client() -> OpenAI:
 
 def complete[T: BaseModel](prompt: str, schema: type[T]) -> T:
     completion = _client().chat.completions.parse(
-        model=settings.gen_model,
+        model=settings.llm.model,
         messages=[{"role": "user", "content": prompt}],
         response_format=schema,
     )

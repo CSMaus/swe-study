@@ -1,10 +1,10 @@
 from pathlib import Path
 
-from app.generation import prompt, writers
-from app.generation.batch import GenMcq, GenOpen, McqBatch, OpenBatch
-from app.generation.provider import Complete
 from app.schemas.open_question import OpenQuestion
 from app.schemas.question import Question
+from app.services.llm.provider import Complete
+from scripts.generation import prompt, writers
+from scripts.generation.batch import GenMcq, GenOpen, McqBatch, OpenBatch
 
 
 def _topic(path: str) -> int:

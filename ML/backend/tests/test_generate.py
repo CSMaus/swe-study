@@ -1,5 +1,5 @@
-from app.generation.batch import GenMcq, GenOpen, McqBatch, OpenBatch
-from app.generation.generate import build_mcq, build_open
+from scripts.generation.batch import GenMcq, GenOpen, McqBatch, OpenBatch
+from scripts.generation.generate import build_mcq, build_open
 
 
 def _complete(_prompt: str, schema: type):

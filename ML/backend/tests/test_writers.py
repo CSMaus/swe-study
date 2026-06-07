@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from app.generation.writers import write_mcq
+from scripts.generation.writers import write_mcq
 from app.schemas.question import Question
 
 

@@ -1,0 +1,9 @@
+services:
+  backend:
+    build: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    env_file:
+      - path: .env
+        required: false

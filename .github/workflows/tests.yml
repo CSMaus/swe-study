@@ -1,0 +1,15 @@
+name: tests
+
+on:
+  pull_request:
+    branches: [main, develop, master]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: build image
+        run: docker compose -f ML/backend/docker-compose.yaml build
+      - name: run tests in docker
+        run: docker compose -f ML/backend/docker-compose.yaml run backend pytest

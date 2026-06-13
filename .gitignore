@@ -24,3 +24,4 @@ id_rsa*
 
 # local-only instruction files (kept out of the shared repo)
 rules.md
+CLAUDE.md

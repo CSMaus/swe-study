@@ -1,0 +1,23 @@
+.DS_Store
+
+# handoff notes
+HANDOFF.md
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# local env and secrets
+.env
+
+# database backups
+backend/backups/
+
+# node / frontend
+node_modules/
+dist/
+.tanstack/
